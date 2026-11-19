@@ -1,0 +1,16 @@
+ultralytics>=8.4.0  # YOLO26 support
+torch
+torchvision
+opencv-python
+numpy
+open3d
+pyyaml
+pynmea2
+pyserial
+firebase-admin
+flask
+folium
+tqdm
+pytest
+python-dotenv
+transformers
