@@ -7,11 +7,16 @@ them on a Flask + Folium map dashboard.
 ## Layout
 | Folder | Purpose |
 |---|---|
-| `detection/` | YOLO26 object/hazard detection |
+| `capture/` | Camera input: video / photo / webcam |
+| `detection/` | YOLO26n pothole detection |
 | `lidar/` | LiDAR point-cloud processing (Open3D) |
+| `fusion/` | LiDAR–camera fusion |
+| `measurement/` | Depth, length × width, area, volume |
+| `tracking/` | Pothole tracking across frames |
 | `risk/` | Risk scoring from detections + depth |
 | `location/` | GPS parsing (pynmea2, pyserial) |
-| `alerts/` | Firebase and SMS notifications |
+| `transmission/` | Payloads; 4G main, LoRa backup |
+| `alerts/` | All network I/O: Firebase, SMS, GHMC, police |
 | `dashboard/` | Flask + Folium map dashboard |
 | `configs/` | YAML configs |
 | `data/` | Datasets (`data/raw/` is git-ignored) |
