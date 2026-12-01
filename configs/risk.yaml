@@ -1,0 +1,34 @@
+# Static severity of a pothole for a given vehicle type (what gets reported).
+saturation:                       # value at which a factor reaches 1.0
+  depth_cm: 15.0
+  area_cm2: 6000.0
+vehicles:
+  two_wheeler:
+    weights: {depth: 0.6, area: 0.4}
+    vehicle_factor: 1.25          # two-wheelers lose balance more easily
+    critical_depth_cm: 10.0       # this deep -> CRITICAL regardless of score
+  four_wheeler:
+    weights: {depth: 0.55, area: 0.45}
+    vehicle_factor: 1.0
+    critical_depth_cm: 15.0
+levels:                           # score lower bounds, checked highest first
+  CRITICAL: 0.75
+  HIGH: 0.55
+  MEDIUM: 0.30
+  LOW: 0.0
+
+# Live driver warning: warn when time-to-reach is below this many seconds (0 = never).
+driver_warning_s:
+  LOW: 0.0
+  MEDIUM: 3.0
+  HIGH: 4.0
+  CRITICAL: 5.0
+default_speed_kmh:                # used when no GPS speed is available
+  two_wheeler: 30.0
+  four_wheeler: 40.0
+
+colors_hex:                       # shared by the video HUD and the map
+  LOW: "#2ecc71"
+  MEDIUM: "#f1c40f"
+  HIGH: "#e67e22"
+  CRITICAL: "#e74c3c"

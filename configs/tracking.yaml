@@ -1,0 +1,4 @@
+iou_match_threshold: 0.25
+max_center_shift_ratio: 0.12      # fallback match: centre moved < 12% of the frame diagonal
+max_missed_frames: 12
+min_hits_to_confirm: 3            # photos always use 1 (single frame)

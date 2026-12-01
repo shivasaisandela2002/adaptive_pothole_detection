@@ -1,0 +1,24 @@
+# YOLO26n training on the Roboflow pothole dataset (1 class).
+base_model: yolo26n.pt            # Ultralytics downloads this COCO-pretrained checkpoint
+dataset_dir: data/raw/pothole     # created by detection/prepare_dataset.py (git-ignored)
+class_name: pothole
+runs_dir: results/train
+run_name: yolo26n_pothole
+export_to: models/pothole_yolo26n.pt
+seed: 42
+
+profiles:
+  local:                          # short CPU run on the laptop
+    epochs: 10
+    imgsz: 512
+    batch: 8
+    workers: 2
+    patience: 5
+    device: cpu
+  full:                           # Colab / GPU run
+    epochs: 100
+    imgsz: 640
+    batch: 32
+    workers: 8
+    patience: 20
+    device: 0

@@ -1,0 +1,12 @@
+camera_only:                      # results are labelled estimated=True
+  depth_to_width_ratio: 0.12      # depth ~ 12% of the smaller horizontal dimension
+  min_depth_cm: 2.0
+  max_depth_cm: 20.0
+  max_dimension_cm: 300.0         # cap length/width: flat-road geometry explodes near the horizon
+area_shape_factor: 0.785          # pi/4: pothole treated as an ellipse inside its box
+volume_shape_factor: 0.5          # paraboloid bowl: half of area x depth (camera-only)
+lidar:
+  min_points: 15                  # fewer fused points -> fall back to camera-only
+  pothole_point_min_depth_cm: 1.0 # points deeper than this below the road count as pothole
+  depth_percentile: 95            # robust max depth (ignores single noisy points)
+  grid_cell_cm: 2.0               # raster cell for volume integration

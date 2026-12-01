@@ -18,6 +18,10 @@ GPS-tagged, transmitted to the cloud, and pushed as alerts and onto a live potho
 10. Cloud + alerts: Firebase / Flask uploads, driver's mobile, GHMC ward dashboard, police (CRITICAL only) → `alerts/`
 11. Live pothole map (Flask + Folium) → `dashboard/`
 
+`pipeline/run.py` orchestrates the stages (it holds no stage logic of its own). `configs/__init__.py`
+is the single config loader (`load_config`, `project_path`). Model weights resolve via
+`configs/detection.yaml` (YOLO26n first, legacy YOLO11n fallback).
+
 ## Rules
 - Python 3.11. Type hints on every public function and class.
 - One module per folder. Each pipeline stage stays in its own folder; don't mix stages.
@@ -37,4 +41,7 @@ GPS-tagged, transmitted to the cloud, and pushed as alerts and onto a live potho
 .venv\Scripts\Activate.ps1          # activate venv (cmd: .venv\Scripts\activate.bat)
 pip install -r requirements.txt     # install deps
 pytest                              # run tests
+python -m detection.train --profile local          # train YOLO26n (CPU); --profile full on GPU
+python -m pipeline.run --source X.mp4 --vehicle two_wheeler   # photo / video / webcam index
+python -m dashboard.app                            # dashboard at http://127.0.0.1:5000
 ```

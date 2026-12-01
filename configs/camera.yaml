@@ -1,0 +1,13 @@
+# Pinhole camera model. Intrinsics come from the horizontal field of view so they
+# scale to any frame resolution. Replace with calibrated values when available.
+hfov_deg: 70.0
+
+# Camera mounting per input type: height above road and downward pitch.
+mounting:
+  two_wheeler:  {height_m: 1.10, pitch_deg: 12.0}
+  four_wheeler: {height_m: 1.40, pitch_deg: 8.0}
+  photo:        {height_m: 1.50, pitch_deg: 35.0}   # handheld phone photo
+
+# Detections farther than this (or above the horizon) are ignored as unreliable.
+max_ground_distance_m: 40.0
+horizon_margin_px: 2.0            # far edge of a box is clamped this far below the horizon

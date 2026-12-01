@@ -1,0 +1,20 @@
+# LiDAR frame convention: x forward, y left, z up (metres).
+crop:
+  x_m: [0.5, 40.0]
+  y_m: [-6.0, 6.0]
+  z_m: [-3.0, 1.0]
+voxel_size_m: 0.02
+road_plane:
+  distance_threshold_m: 0.02
+  ransac_n: 3
+  iterations: 500
+min_points_after_crop: 50
+frame_rate_hz: 10.0               # used to sync LiDAR files to video timestamps
+
+# 4x4 LiDAR -> camera transform. The default only swaps axes (x fwd, y left, z up ->
+# x right, y down, z fwd) with zero offset; replace it with your calibration result.
+lidar_to_camera:
+  - [0.0, -1.0,  0.0, 0.0]
+  - [0.0,  0.0, -1.0, 0.0]
+  - [1.0,  0.0,  0.0, 0.0]
+  - [0.0,  0.0,  0.0, 1.0]

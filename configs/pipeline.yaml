@@ -1,0 +1,13 @@
+runs_dir: results/runs
+write_video: true
+video_codecs:                     # first codec OpenCV can open wins; VP8/WebM plays in browsers
+  - {fourcc: VP80, ext: .webm}    # (pip OpenCV on Windows has no working H.264 encoder)
+  - {fourcc: mp4v, ext: .mp4}
+save_track_snapshots: true
+hud:
+  banner_height_px: 56
+  banner_alpha: 0.85
+  font_scale: 0.8
+  box_thickness: 2
+  text_color_hex: "#ffffff"
+  unconfirmed_color_hex: "#9e9e9e"

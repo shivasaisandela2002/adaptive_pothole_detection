@@ -1,0 +1,21 @@
+# Who gets notified for each risk level. Police is additionally hard-limited to
+# CRITICAL in code (alerts/dispatcher.py) per project rules.
+routing:
+  driver:    [MEDIUM, HIGH, CRITICAL]
+  ghmc_ward: [LOW, MEDIUM, HIGH, CRITICAL]
+  police:    [CRITICAL]
+outbox_log: results/alerts_outbox.jsonl  # every alert is logged here (dry-run or real)
+http:
+  timeout_s: 5.0
+  retries: 3
+  backoff_s: 1.0
+cloud_ingest_path: /api/potholes
+firebase:
+  potholes_path: potholes
+  driver_topic: driver-alerts
+lora_serial:
+  baudrate: 9600
+  command_prefix: "AT+SEND="      # module-specific; the hex payload is appended
+report:
+  gemini_model: gemini-2.5-flash
+  use_gemini_if_key: true

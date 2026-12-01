@@ -8,10 +8,22 @@ __pycache__/
 .pytest_cache/
 
 # Models, media, outputs
+*.pt
 models/*.pt
 *.mp4
+*.webm
 outputs/
 data/raw/
+data/demo/
+results/runs/
+results/train/
+results/uploads/
+results/*.jsonl
+results/*.log
+results/*.tmp
 
 # Tooling
 graphify-out/
+
+# Local test samples (dataset images, CC BY 4.0)
+samples/

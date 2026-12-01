@@ -1,0 +1,5 @@
+schema_version: 1
+channels_in_order: [4g, lora]     # 4G main, LoRa backup
+lora:
+  max_payload_bytes: 51           # LoRaWAN DR0 (SF12) worst case
+queue_file: results/outbox_queue.jsonl   # events no channel could deliver

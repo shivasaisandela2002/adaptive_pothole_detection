@@ -1,0 +1,15 @@
+default_fix: {lat: 17.385044, lon: 78.486671}   # Hyderabad; used when no GPS is available
+serial:
+  baudrate: 9600
+  timeout_s: 1.0
+knots_to_kmh: 1.852
+
+# PLACEHOLDER GHMC wards (nearest-centroid lookup). Replace with real ward centroids
+# (e.g. derived from the GHMC ward GeoJSON) before deployment.
+wards:
+  - {id: "GHMC-W093", name: "Banjara Hills", lat: 17.4156, lon: 78.4347}
+  - {id: "GHMC-W094", name: "Jubilee Hills", lat: 17.4326, lon: 78.4071}
+  - {id: "GHMC-W082", name: "Ameerpet",      lat: 17.4375, lon: 78.4482}
+  - {id: "GHMC-W100", name: "Secunderabad",  lat: 17.4399, lon: 78.4983}
+  - {id: "GHMC-W065", name: "Charminar",     lat: 17.3616, lon: 78.4747}
+  - {id: "GHMC-W104", name: "Madhapur",      lat: 17.4483, lon: 78.3915}

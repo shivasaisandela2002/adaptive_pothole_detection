@@ -1,0 +1,18 @@
+[
+  {
+    "model": "pothole_yolo11n",
+    "device": "cpu",
+    "frames": 100,
+    "ms_per_frame": 36.58,
+    "p95_ms": 37.3,
+    "fps": 27.34
+  },
+  {
+    "model": "best",
+    "device": "cpu",
+    "frames": 100,
+    "ms_per_frame": 35.74,
+    "p95_ms": 36.73,
+    "fps": 27.98
+  }
+]

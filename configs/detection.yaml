@@ -1,0 +1,10 @@
+# First existing file wins: YOLO26n weights preferred, old YOLO11n weights as fallback.
+weights_candidates:
+  - models/pothole_yolo26n.pt
+  - models/pothole_yolo11n.pt
+conf_threshold: 0.30
+iou_threshold: 0.50
+imgsz: 640
+device: cpu
+max_detections: 50
+detect_every_n_frames: 1          # raise to 2-3 for real-time on slow CPUs (tracker bridges gaps)

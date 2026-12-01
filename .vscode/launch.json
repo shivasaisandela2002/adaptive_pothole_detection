@@ -1,0 +1,33 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Dashboard",
+      "type": "debugpy", "request": "launch", "module": "dashboard.app",
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "Pipeline: demo video (two-wheeler)",
+      "type": "debugpy", "request": "launch", "module": "pipeline.run",
+      "args": ["--source", "data/demo/demo_drive.mp4", "--vehicle", "two_wheeler", "--no-alerts"],
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "Pipeline: webcam (two-wheeler)",
+      "type": "debugpy", "request": "launch", "module": "pipeline.run",
+      "args": ["--source", "0", "--vehicle", "two_wheeler", "--show", "--no-alerts"],
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "Pipeline: photo",
+      "type": "debugpy", "request": "launch", "module": "pipeline.run",
+      "args": ["--source", "${file}", "--no-alerts"],
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "Evaluate YOLO26n vs YOLO11n",
+      "type": "debugpy", "request": "launch", "module": "detection.evaluate",
+      "args": ["--split", "test"], "cwd": "${workspaceFolder}"
+    }
+  ]
+}
